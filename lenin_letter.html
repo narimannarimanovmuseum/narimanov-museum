@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nərimanovun Leninə məktubları – Qarabağ və generallar haqqında</title>
+<title>N. Nərimanovun V. İ. Leninə məktubları</title>
 <style>
 body {
   font-family: Georgia, "Times New Roman", serif;
@@ -85,16 +85,16 @@ hr {
 <body>
 <div class="container">
 
-<h1>N. NƏRİMANOVUN V. İ. LENİNƏ MƏKTUBLARI</h1>
-<div class="subtitle">Qarabağ məsələsi və Azərbaycan generalları haqqında</div>
+<h1 id="pageTitle">N. NƏRİMANOVUN V. İ. LENİNƏ MƏKTUBLARI</h1>
+<div class="subtitle" id="subtitle">Qarabağ məsələsi və Azərbaycan generalları haqqında</div>
 
 <div class="buttons">
-<button class="active" onclick="showLang('az',this)">AZƏRBAYCANCA</button>
-<button onclick="showLang('ru',this)">РУССКИЙ</button>
-<button onclick="showLang('en',this)">ENGLISH</button>
+<button id="btnAz" class="active" onclick="showLang('az')">AZƏRBAYCANCA</button>
+<button id="btnRu" onclick="showLang('ru')">РУССКИЙ</button>
+<button id="btnEn" onclick="showLang('en')">ENGLISH</button>
 </div>
 
-<!-- AZERBAIJANI -->
+<!-- AZERBAIJANI: ORIGINAL LETTER TEXT PRESERVED -->
 <div id="az" class="letter active">
 
 <h2>1. N. Nərimanovun V. İ. Leninə məktubu – Qarabağ məsələsi ilə bağlı, 1921-ci il</h2>
@@ -133,7 +133,7 @@ hr {
 
 </div>
 
-<!-- RUSSIAN -->
+<!-- RUSSIAN: ORIGINAL LETTER TEXT PRESERVED -->
 <div id="ru" class="letter">
 
 <h2>1. Письмо Н. Нариманова В. И. Ленину по карабахскому вопросу, 1921 год</h2>
@@ -172,7 +172,7 @@ hr {
 
 </div>
 
-<!-- ENGLISH -->
+<!-- ENGLISH: ORIGINAL LETTER TEXT PRESERVED -->
 <div id="en" class="letter">
 
 <h2>1. N. Narimanov’s Letter to V. I. Lenin on the Karabakh Issue, 1921</h2>
@@ -211,25 +211,67 @@ hr {
 
 </div>
 
-<div class="footer">
-N. Nərimanov Memorial Museum<br>
-Historical Letters Collection
+<div class="footer" id="footer">
+N. Nərimanov Memorial Muzeyi<br>
+Tarixi məktublar kolleksiyası
 </div>
 
 </div>
 
 <script>
-function showLang(lang, button) {
+const interfaceTexts = {
+  az: {
+    title: "N. NƏRİMANOVUN V. İ. LENİNƏ MƏKTUBLARI",
+    subtitle: "Qarabağ məsələsi və Azərbaycan generalları haqqında",
+    buttons: ["AZƏRBAYCANCA", "РУССКИЙ", "ENGLISH"],
+    footer: "N. Nərimanov Memorial Muzeyi<br>Tarixi məktublar kolleksiyası",
+    documentTitle: "Nərimanovun Leninə məktubları – Qarabağ və generallar haqqında"
+  },
+  ru: {
+    title: "ПИСЬМА Н. НАРИМАНОВА В. И. ЛЕНИНУ",
+    subtitle: "О карабахском вопросе и азербайджанских генералах",
+    buttons: ["АЗЕРБАЙДЖАНСКИЙ", "РУССКИЙ", "АНГЛИЙСКИЙ"],
+    footer: "Мемориальный музей Н. Нариманова<br>Коллекция исторических писем",
+    documentTitle: "Письма Нариманова Ленину – Карабахский вопрос и генералы"
+  },
+  en: {
+    title: "LETTERS FROM N. NARIMANOV TO V. I. LENIN",
+    subtitle: "On the Karabakh Issue and Azerbaijani Generals",
+    buttons: ["AZERBAIJANI", "RUSSIAN", "ENGLISH"],
+    footer: "N. Narimanov Memorial Museum<br>Historical Letters Collection",
+    documentTitle: "Narimanov's Letters to Lenin – Karabakh and the Generals"
+  }
+};
+
+function showLang(lang) {
   document.querySelectorAll('.letter').forEach(function(el) {
     el.classList.remove('active');
   });
+
   document.getElementById(lang).classList.add('active');
+
+  const ui = interfaceTexts[lang];
+
+  document.getElementById('pageTitle').textContent = ui.title;
+  document.getElementById('subtitle').textContent = ui.subtitle;
+  document.getElementById('footer').innerHTML = ui.footer;
+
+  document.getElementById('btnAz').textContent = ui.buttons[0];
+  document.getElementById('btnRu').textContent = ui.buttons[1];
+  document.getElementById('btnEn').textContent = ui.buttons[2];
 
   document.querySelectorAll('.buttons button').forEach(function(btn) {
     btn.classList.remove('active');
   });
-  button.classList.add('active');
+
+  document.getElementById(
+    lang === 'az' ? 'btnAz' : lang === 'ru' ? 'btnRu' : 'btnEn'
+  ).classList.add('active');
+
+  document.documentElement.lang = lang;
+  document.title = ui.documentTitle;
 }
+
 </script>
 </body>
-</html><!-- Update for GitHub Pages -->
+</html>
