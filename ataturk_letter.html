@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nəriman Nərimanovun Atatürkə məktubu</title>
+
 <style>
 body {
   margin: 0;
@@ -76,17 +77,17 @@ footer {
 <body>
 
 <header>
-<h1>Nəriman Nərimanovun Mustafa Kamal Atatürkə məktubu</h1>
-<p>Tarixi məktublar · N. Nərimanov Memorial Muzeyi</p>
+<h1 id="pageTitle">Nəriman Nərimanovun Mustafa Kamal Atatürkə məktubu</h1>
+<p id="subtitle">Tarixi məktublar · N. Nərimanov Memorial Muzeyi</p>
 </header>
 
 <main>
 <section class="sheet">
 
 <div class="languages">
-<button class="active" onclick="changeLanguage('az')">Azərbaycan dili</button>
-<button onclick="changeLanguage('ru')">Русский</button>
-<button onclick="changeLanguage('en')">English</button>
+<button type="button" id="btnAz" class="active" onclick="changeLanguage('az')">Azərbaycan dili</button>
+<button type="button" id="btnRu" onclick="changeLanguage('ru')">Русский</button>
+<button type="button" id="btnEn" onclick="changeLanguage('en')">English</button>
 </div>
 
 <article id="content"></article>
@@ -94,13 +95,36 @@ footer {
 </section>
 </main>
 
-<footer>
+<footer id="footer">
 N. Nərimanov Memorial Muzeyi · Tarixi irsin rəqəmsal təqdimatı
 </footer>
 
 <script>
-const texts = {
+const interfaceTexts = {
+  az: {
+    title: "Nəriman Nərimanovun Mustafa Kamal Atatürkə məktubu",
+    subtitle: "Tarixi məktublar · N. Nərimanov Memorial Muzeyi",
+    buttons: ["Azərbaycan dili", "Русский", "English"],
+    footer: "N. Nərimanov Memorial Muzeyi · Tarixi irsin rəqəmsal təqdimatı",
+    documentTitle: "Nəriman Nərimanovun Atatürkə məktubu"
+  },
+  ru: {
+    title: "Письмо Наримана Нариманова Мустафе Кемалю Ататюрку",
+    subtitle: "Исторические письма · Мемориальный музей Н. Нариманова",
+    buttons: ["Азербайджанский", "Русский", "Английский"],
+    footer: "Мемориальный музей Н. Нариманова · Цифровое представление исторического наследия",
+    documentTitle: "Письмо Наримана Нариманова Ататюрку"
+  },
+  en: {
+    title: "Letter from Nariman Narimanov to Mustafa Kemal Atatürk",
+    subtitle: "Historical Letters · N. Narimanov Memorial Museum",
+    buttons: ["Azerbaijani", "Russian", "English"],
+    footer: "N. Narimanov Memorial Museum · Digital Presentation of Historical Heritage",
+    documentTitle: "Nariman Narimanov's Letter to Atatürk"
+  }
+};
 
+const texts = {
 az: `
 <h2>M. K. Atatürkə məktub</h2>
 
@@ -226,16 +250,31 @@ en: `
 };
 
 function changeLanguage(lang) {
+  const ui = interfaceTexts[lang];
+
+  document.getElementById("pageTitle").textContent = ui.title;
+  document.getElementById("subtitle").textContent = ui.subtitle;
+  document.getElementById("footer").textContent = ui.footer;
   document.getElementById("content").innerHTML = texts[lang];
-  document.getElementById("content").lang = lang;
-  document.querySelectorAll("button").forEach(button => {
-    button.classList.toggle("active", button.getAttribute("onclick").includes(lang));
+
+  document.getElementById("btnAz").textContent = ui.buttons[0];
+  document.getElementById("btnRu").textContent = ui.buttons[1];
+  document.getElementById("btnEn").textContent = ui.buttons[2];
+
+  document.querySelectorAll(".languages button").forEach(button => {
+    button.classList.remove("active");
   });
+  document.getElementById(
+    lang === "az" ? "btnAz" : lang === "ru" ? "btnRu" : "btnEn"
+  ).classList.add("active");
+
   document.documentElement.lang = lang;
+  document.getElementById("content").lang = lang;
+  document.title = ui.documentTitle;
 }
 
 changeLanguage("az");
 </script>
 
 </body>
-</html><!-- Update for GitHub Pages -->
+</html>
