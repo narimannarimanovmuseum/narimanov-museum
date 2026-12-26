@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Əlibəy Hüseynzadənin Nəriman Nərimanovun vəfatı ilə bağlı məktubu</title>
+<meta name="description" content="Əlibəy Hüseynzadənin Nəriman Nərimanovun vəfatı ilə bağlı 1925-ci ildə Konstantinopoldan göndərdiyi məktub — Azərbaycan, rus və ingilis dillərində.">
+<title>Əlibəy Hüseynzadənin Nərimanovun vəfatı ilə bağlı məktubu</title>
 <style>
 body {
   font-family: Georgia, "Times New Roman", serif;
@@ -86,17 +87,17 @@ button.active, button:hover {
 <body>
 <div class="container">
 
-<h1>ƏLİBƏY HÜSEYNZADƏNİN NƏRİMAN NƏRİMANOVUN VƏFATI İLƏ BAĞLI MƏKTUBU</h1>
-<div class="subtitle">Konstantinopol, 1925-ci il</div>
+<h1 id="pageHeading">ƏLİBƏY HÜSEYNZADƏNİN NƏRİMAN NƏRİMANOVUN VƏFATI İLƏ BAĞLI MƏKTUBU</h1>
+<div class="subtitle" id="pageSubtitle">Konstantinopol, 1925-ci il</div>
 
 <div class="buttons">
-<button class="active" onclick="showLang('az',this)">AZƏRBAYCANCA</button>
-<button onclick="showLang('ru',this)">РУССКИЙ</button>
-<button onclick="showLang('en',this)">ENGLISH</button>
+<button type="button" class="active" data-lang="az" onclick="showLang('az')">AZƏRBAYCANCA</button>
+<button type="button" data-lang="ru" onclick="showLang('ru')">РУССКИЙ</button>
+<button type="button" data-lang="en" onclick="showLang('en')">ENGLISH</button>
 </div>
 
 <!-- AZERBAIJANI -->
-<div id="az" class="letter active">
+<div id="az" class="letter active" lang="az">
 
 <p>Rizvanın ölümü münasibətilə (N. Nərimanovun kiçik qardaşıdır, xəstələnmiş, 1923-cü ilin əvvəllərində vəfat etmişdir – R.Q.) mən rəhmətlik Nərimanə başsağlığı yazmışdım. Nərimanın özünün ölümü münasibətilə isə heç kimə başsağlığı yaza bilmədim, çünki onun yaxınlarından kimin sağ-salamat olduğunu bilmirdim. Əgər bir kimsəsi varsa, zəhmət olmasa, mənim onlara dərin hüznlə başsağlığı verdiyimi yetir. Axı biz hamımız bir-birimizi lap uşaqlıqdan tanıyır və sevirdik!</p>
 
@@ -107,7 +108,7 @@ button.active, button:hover {
 </div>
 
 <!-- RUSSIAN -->
-<div id="ru" class="letter">
+<div id="ru" class="letter" lang="ru">
 
 <p>По случаю смерти Ризвана (младшего брата Н. Нариманова, который заболел и скончался в начале 1923 года, — Р. Г.) я написал соболезнование покойному Нариману. Однако по случаю смерти самого Наримана я не смог выразить соболезнования никому, поскольку не знал, кто из его близких остался в живых. Если у него есть кто-либо из родных, будьте добры передать им мои глубочайшие соболезнования. Ведь все мы знали и любили друг друга с самого детства!</p>
 
@@ -118,7 +119,7 @@ button.active, button:hover {
 </div>
 
 <!-- ENGLISH -->
-<div id="en" class="letter">
+<div id="en" class="letter" lang="en">
 
 <p>On the occasion of Rizvan's death (N. Narimanov's younger brother, who fell ill and passed away in early 1923 — R. G.), I had written a letter of condolence to the late Nariman. However, following Nariman's own death, I was unable to send condolences to anyone, because I did not know which of his relatives were still alive. If he has any family members, please kindly convey my deepest condolences to them. After all, we had all known and loved one another since childhood!</p>
 
@@ -128,7 +129,7 @@ button.active, button:hover {
 
 </div>
 
-<div class="footer">
+<div class="footer" id="pageFooter">
 Nəriman Nərimanovun Xatirə Muzeyi<br>
 Historical Letters Collection
 </div>
@@ -136,17 +137,66 @@ Historical Letters Collection
 </div>
 
 <script>
-function showLang(lang, button) {
-  document.querySelectorAll('.letter').forEach(function(el) {
-    el.classList.remove('active');
-  });
-  document.getElementById(lang).classList.add('active');
+const languageTexts = {
+  az: {
+    heading: "ƏLİBƏY HÜSEYNZADƏNİN NƏRİMAN NƏRİMANOVUN VƏFATI İLƏ BAĞLI MƏKTUBU",
+    subtitle: "Konstantinopol, 1925-ci il",
+    buttons: ["AZƏRBAYCANCA", "РУССКИЙ", "ENGLISH"],
+    footer: "Nəriman Nərimanovun Xatirə Muzeyi<br>Tarixi məktublar kolleksiyası",
+    title: "Əlibəy Hüseynzadənin Nərimanovun vəfatı ilə bağlı məktubu",
+    description: "Əlibəy Hüseynzadənin Nəriman Nərimanovun vəfatı ilə bağlı 1925-ci ildə Konstantinopoldan göndərdiyi məktub — Azərbaycan, rus və ingilis dillərində."
+  },
 
-  document.querySelectorAll('.buttons button').forEach(function(btn) {
-    btn.classList.remove('active');
+  ru: {
+    heading: "ПИСЬМО АЛИ-БЕКА ГУСЕЙНЗАДЕ О СМЕРТИ НАРИМАНА НАРИМАНОВА",
+    subtitle: "Константинополь, 1925 год",
+    buttons: ["АЗЕРБАЙДЖАНСКИЙ", "РУССКИЙ", "АНГЛИЙСКИЙ"],
+    footer: "Мемориальный музей Н. Нариманова<br>Коллекция исторических писем",
+    title: "Письмо Али-бека Гусейнзаде о смерти Нариманова",
+    description: "Письмо Али-бека Гусейнзаде о смерти Н. Нариманова, отправленное из Константинополя в 1925 году — на азербайджанском, русском и английском языках."
+  },
+
+  en: {
+    heading: "ALI BEY HUSEYNZADE'S LETTER ON THE DEATH OF NARIMAN NARIMANOV",
+    subtitle: "Constantinople, 1925",
+    buttons: ["AZERBAIJANI", "RUSSIAN", "ENGLISH"],
+    footer: "N. Narimanov Memorial Museum<br>Historical Letters Collection",
+    title: "Ali bey Huseynzade's Letter on Narimanov's Death",
+    description: "A letter sent by Ali bey Huseynzade from Constantinople in 1925 concerning the death of Nariman Narimanov — in Azerbaijani, Russian and English."
+  }
+};
+
+function showLang(lang) {
+  const texts = languageTexts[lang];
+
+  // Məktubun dilini dəyişir
+  document.querySelectorAll('.letter').forEach(function(el) {
+    el.classList.toggle('active', el.id === lang);
   });
-  button.classList.add('active');
+
+  // Başlıq və tarix
+  document.getElementById('pageHeading').textContent = texts.heading;
+  document.getElementById('pageSubtitle').textContent = texts.subtitle;
+
+  // Dil düymələri
+  document.querySelectorAll('[data-lang]').forEach(function(button, index) {
+    button.textContent = texts.buttons[index];
+    button.classList.toggle('active', button.dataset.lang === lang);
+    button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+  });
+
+  // Muzey məlumatı
+  document.getElementById('pageFooter').innerHTML = texts.footer;
+
+  // Brauzer dili, səhifə adı və təsviri
+  document.documentElement.lang = lang;
+  document.title = texts.title;
+  document.querySelector('meta[name="description"]')
+    .setAttribute('content', texts.description);
 }
+
+// İlkin açılışda Azərbaycan dili
+showLang('az');
 </script>
 </body>
-</html><!-- Update for GitHub Pages -->
+</html>
