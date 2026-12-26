@@ -5,41 +5,146 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gülsüm xanım və Nəcəf Nərimanovun məktubları</title>
+
 <style>
-body{font-family:Georgia,"Times New Roman",serif;background:#f5f2eb;color:#292929;margin:0;padding:20px;line-height:1.8}
-.container{max-width:950px;margin:auto;background:#fff;padding:30px;border-radius:10px;box-shadow:0 2px 12px #0001}
-h1{text-align:center;color:#633d2d;font-size:25px;line-height:1.4}
-.subtitle{text-align:center;color:#777;margin-bottom:25px}
-.buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:25px 0}
-button{padding:10px 20px;border:1px solid #754b38;background:white;color:#754b38;border-radius:5px;cursor:pointer;font-size:14px}
-button.active,button:hover{background:#754b38;color:white}
-.letter{display:none}
-.letter.active{display:block}
-h2{color:#633d2d;font-size:21px;line-height:1.5;margin-top:35px}
-p{text-align:justify;margin-bottom:16px}
-.signature{text-align:right;font-weight:bold}
-.note{font-size:14px;color:#777}
-hr{border:0;border-top:1px solid #ddd;margin:35px 0}
-.footer{text-align:center;color:#888;font-size:13px;margin-top:35px}
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #f5f2eb;
+    color: #292929;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px #0001;
+}
+
+h1 {
+    text-align: center;
+    color: #633d2d;
+    font-size: 25px;
+    line-height: 1.4;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+button {
+    padding: 10px 20px;
+    border: 1px solid #754b38;
+    background: white;
+    color: #754b38;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button.active, button:hover {
+    background: #754b38;
+    color: white;
+}
+
+.letter {
+    display: none;
+}
+
+.letter.active {
+    display: block;
+}
+
+h2 {
+    color: #633d2d;
+    font-size: 21px;
+    line-height: 1.5;
+    margin-top: 35px;
+}
+
+p {
+    text-align: justify;
+    margin-bottom: 16px;
+}
+
+.signature {
+    text-align: right;
+    font-weight: bold;
+}
+
+.note {
+    font-size: 14px;
+    color: #777;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 35px 0;
+}
+
+.footer {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-top: 35px;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    body {
+        padding: 10px;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
 
-<h1>GÜLSÜM XANIM NƏRİMANOVA VƏ NƏCƏF NƏRİMANOVUN MƏKTUBLARI</h1>
-<div class="subtitle">Ana və oğul arasında yazışmalar | 1941–1943-cü illər</div>
+<h1 id="pageHeading">GÜLSÜM XANIM NƏRİMANOVA VƏ NƏCƏF NƏRİMANOVUN MƏKTUBLARI</h1>
+
+<div class="subtitle" id="pageSubtitle">
+Ana və oğul arasında yazışmalar | 1941–1943-cü illər
+</div>
 
 <div class="buttons">
-<button class="active" onclick="showLang('az',this)">AZƏRBAYCANCA</button>
-<button onclick="showLang('ru',this)">РУССКИЙ</button>
-<button onclick="showLang('en',this)">ENGLISH</button>
+<button class="active" id="btnAz" onclick="showLang('az',this)">AZƏRBAYCANCA</button>
+<button id="btnRu" onclick="showLang('ru',this)">РУССКИЙ</button>
+<button id="btnEn" onclick="showLang('en',this)">ENGLISH</button>
 </div>
 
 <!-- AZƏRBAYCANCA -->
 <div id="az" class="letter active">
 
 <h2>1. Gülsüm xanım Nərimanovanın Nəcəf Nərimanova məktubu</h2>
-<p class="note">1941-ci il, Moskva </p>
+<p class="note">1941-ci il, Moskva</p>
 
 <p>Əziz, Nəcəf!</p>
 
@@ -71,12 +176,12 @@ hr{border:0;border-top:1px solid #ddd;margin:35px 0}
 
 <p>Səhhətim o qədər də yaxşı deyil. Son zamanlar normal qidalana bilmirəm. Çünki bəzi şeyləri almaq üçün qənaət etmək məcburiyyətindəyəm. Sənin bağlamanı tezliklə göndərəcəyəm, təqaüdü gözləyirəm. Ayın 25-i təqaüdümü almalıyam. Nəcəf, bu məktubu alan kimi, çox xahiş edirəm, mənə həmən cavab yaz. Çünki mən səndən çox narahatam. Yazev sənə salam göndərir. O söz verdi ki, sənin üçün fotolent tapacaq. Yaxşı, hələlik!</p>
 
-<p class="signature">Öpürəm sənin anan.<br></p>
+<p class="signature">Öpürəm sənin anan.</p>
 
 <hr>
 
 <h2>2. Nəcəf Nərimanovun Gülsüm xanım Nərimanovaya məktubu</h2>
-<p class="note">24 dekabr 1942-ci il </p>
+<p class="note">24 dekabr 1942-ci il</p>
 
 <p>Əziz ana!</p>
 
@@ -95,7 +200,7 @@ hr{border:0;border-top:1px solid #ddd;margin:35px 0}
 <hr>
 
 <h2>3. Nəcəf Nərimanovun anasına məktubu</h2>
-<p class="note">8 yanvar 1943-cü il </p>
+<p class="note">8 yanvar 1943-cü il</p>
 
 <p>Əziz ana!</p>
 
@@ -109,12 +214,12 @@ hr{border:0;border-top:1px solid #ddd;margin:35px 0}
 
 <p>Anacan, Radanın xəbər aldığı familiya, komandir Sviridovdur. Rada və Veraya məndən salam söylə. Çox üzr istəyirəm, ancaq hamıya məktub yazmağa vaxt tapa bilmirəm. Yenə də yazardım, lakin artıq qurtarmalıyam.</p>
 
-<p class="signature">Bərk-bərk öpürəm. Bir daha xəstələnmə, yenə də bərk-bərk öpürəm, oğlun Nəcəf.<br></p>
+<p class="signature">Bərk-bərk öpürəm. Bir daha xəstələnmə, yenə də bərk-bərk öpürəm, oğlun Nəcəf.</p>
 
 <hr>
 
 <h2>4. Nəcəf Nərimanovun 8 Mart münasibətilə anasına məktubu</h2>
-<p class="note">8 mart 1943-cü il </p>
+<p class="note">8 mart 1943-cü il</p>
 
 <p>Əziz ana!</p>
 
@@ -134,7 +239,7 @@ hr{border:0;border-top:1px solid #ddd;margin:35px 0}
 <div id="ru" class="letter">
 
 <h2>1. Письмо Гюльсюм-ханым Наримановой сыну Наджафу Нариманову</h2>
-<p class="note">1941 год, Москва </p>
+<p class="note">1941 год, Москва</p>
 
 <p>Дорогой Наджаф!</p>
 
@@ -167,12 +272,12 @@ hr{border:0;border-top:1px solid #ddd;margin:35px 0}
 
 <p>Здоровье у меня не очень хорошее. В последнее время я не могу нормально питаться, потому что вынуждена экономить, чтобы купить кое-какие вещи. Твою посылку я скоро отправлю, жду стипендию. Двадцать пятого числа должна получить её. Наджаф, как только получишь это письмо, очень прошу, сразу же ответь мне. Я очень за тебя беспокоюсь. Язев передаёт тебе привет. Он обещал найти для тебя фотоплёнку. Ну, пока!</p>
 
-<p class="signature">Целую, твоя мама.<br></p>
+<p class="signature">Целую, твоя мама.</p>
 
 <hr>
 
 <h2>2. Письмо Наджафа Нариманова матери</h2>
-<p class="note">24 декабря 1942 года </p>
+<p class="note">24 декабря 1942 года</p>
 
 <p>Дорогая мама!</p>
 
@@ -191,7 +296,7 @@ hr{border:0;border-top:1px solid #ddd;margin:35px 0}
 <hr>
 
 <h2>3. Письмо Наджафа Нариманова матери</h2>
-<p class="note">8 января 1943 года </p>
+<p class="note">8 января 1943 года</p>
 
 <p>Дорогая мама!</p>
 
@@ -205,12 +310,12 @@ hr{border:0;border-top:1px solid #ddd;margin:35px 0}
 
 <p>Мамочка, фамилия, которую узнала Рада, — командир Свиридов. Передай от меня привет Раде и Вере. Очень прошу прощения, но у меня нет времени писать всем. Я бы ещё написал, но мне уже пора заканчивать.</p>
 
-<p class="signature">Крепко целую. Больше не болей, ещё раз крепко целую, твой сын Наджаф.<br></p>
+<p class="signature">Крепко целую. Больше не болей, ещё раз крепко целую, твой сын Наджаф.</p>
 
 <hr>
 
 <h2>4. Письмо Наджафа Нариманова матери к 8 Марта</h2>
-<p class="note">8 марта 1943 года </p>
+<p class="note">8 марта 1943 года</p>
 
 <p>Дорогая мама!</p>
 
@@ -230,7 +335,7 @@ hr{border:0;border-top:1px solid #ddd;margin:35px 0}
 <div id="en" class="letter">
 
 <h2>1. Letter from Gulsum Narimanova to her son Najaf Narimanov</h2>
-<p class="note">1941, Moscow </p>
+<p class="note">1941, Moscow</p>
 
 <p>Dear Najaf!</p>
 
@@ -263,12 +368,12 @@ hr{border:0;border-top:1px solid #ddd;margin:35px 0}
 
 <p>My health is not very good. Lately, I have not been able to eat properly because I have to save money in order to buy certain things. I will send your parcel soon; I am waiting for my stipend. I am supposed to receive it on the 25th. Najaf, as soon as you receive this letter, please write back to me immediately. I am very worried about you. Yazev sends you his regards. He promised to find some photographic film for you. Well, goodbye for now!</p>
 
-<p class="signature">Kisses from your mother.<br></p>
+<p class="signature">Kisses from your mother.</p>
 
 <hr>
 
 <h2>2. Letter from Najaf Narimanov to his mother, Gulsum Narimanova</h2>
-<p class="note">24 December 1942 </p>
+<p class="note">24 December 1942</p>
 
 <p>Dear Mother!</p>
 
@@ -287,7 +392,7 @@ hr{border:0;border-top:1px solid #ddd;margin:35px 0}
 <hr>
 
 <h2>3. Letter from Najaf Narimanov to his mother</h2>
-<p class="note">8 January 1943 </p>
+<p class="note">8 January 1943</p>
 
 <p>Dear Mother!</p>
 
@@ -301,12 +406,12 @@ hr{border:0;border-top:1px solid #ddd;margin:35px 0}
 
 <p>Dear Mother, the surname that Rada asked about is Sviridov, the commander. Give my regards to Rada and Vera. I am very sorry, but I do not have time to write to everyone. I would write more, but I must finish now.</p>
 
-<p class="signature">I kiss you tightly. Do not fall ill again. Once more, many kisses, your son Najaf.<br></p>
+<p class="signature">I kiss you tightly. Do not fall ill again. Once more, many kisses, your son Najaf.</p>
 
 <hr>
 
 <h2>4. Letter from Najaf Narimanov to his mother on the occasion of 8 March</h2>
-<p class="note">8 March 1943 </p>
+<p class="note">8 March 1943</p>
 
 <p>Dear Mother!</p>
 
@@ -322,25 +427,75 @@ hr{border:0;border-top:1px solid #ddd;margin:35px 0}
 
 </div>
 
-<div class="footer">
-N. Nərimanov Memorial Museum<br>
-Historical Letters Collection
+<div class="footer" id="pageFooter">
+N. Nərimanov Memorial Muzeyi<br>
+Tarixi məktublar kolleksiyası
 </div>
 
 </div>
 
 <script>
-function showLang(lang, button) {
-  document.querySelectorAll('.letter').forEach(function(el) {
-    el.classList.remove('active');
-  });
-  document.getElementById(lang).classList.add('active');
+const interfaceTexts = {
+  az: {
+    title: "Gülsüm xanım və Nəcəf Nərimanovun məktubları",
+    heading: "GÜLSÜM XANIM NƏRİMANOVA VƏ NƏCƏF NƏRİMANOVUN MƏKTUBLARI",
+    subtitle: "Ana və oğul arasında yazışmalar | 1941–1943-cü illər",
+    buttons: ["AZƏRBAYCANCA", "РУССКИЙ", "ENGLISH"],
+    footer: "N. Nərimanov Memorial Muzeyi",
+    collection: "Tarixi məktublar kolleksiyası"
+  },
+  ru: {
+    title: "Письма Гюльсюм-ханым и Наджафа Наримановых",
+    heading: "ПИСЬМА ГЮЛЬСЮМ-ХАНЫМ НАРИМАНОВОЙ И НАДЖАФА НАРИМАНОВА",
+    subtitle: "Переписка матери и сына | 1941–1943 годы",
+    buttons: ["АЗЕРБАЙДЖАНСКИЙ", "РУССКИЙ", "АНГЛИЙСКИЙ"],
+    footer: "Мемориальный музей Н. Нариманова",
+    collection: "Коллекция исторических писем"
+  },
+  en: {
+    title: "Letters of Gulsum and Najaf Narimanov",
+    heading: "LETTERS OF GULSUM NARIMANOVA AND NAJAF NARIMANOV",
+    subtitle: "Correspondence between mother and son | 1941–1943",
+    buttons: ["AZERBAIJANI", "RUSSIAN", "ENGLISH"],
+    footer: "N. Narimanov Memorial Museum",
+    collection: "Historical Letters Collection"
+  }
+};
 
-  document.querySelectorAll('.buttons button').forEach(function(btn) {
-    btn.classList.remove('active');
-  });
-  button.classList.add('active');
+function showLang(lang, button) {
+    document.querySelectorAll('.letter').forEach(function(el) {
+        el.classList.remove('active');
+    });
+
+    document.getElementById(lang).classList.add('active');
+
+    document.querySelectorAll('.buttons button').forEach(function(btn) {
+        btn.classList.remove('active');
+    });
+
+    const ui = interfaceTexts[lang];
+
+    document.documentElement.lang = lang;
+    document.title = ui.title;
+
+    document.getElementById('pageHeading').textContent = ui.heading;
+    document.getElementById('pageSubtitle').textContent = ui.subtitle;
+
+    document.getElementById('btnAz').textContent = ui.buttons[0];
+    document.getElementById('btnRu').textContent = ui.buttons[1];
+    document.getElementById('btnEn').textContent = ui.buttons[2];
+
+    document.getElementById('pageFooter').innerHTML =
+        ui.footer + "<br>" + ui.collection;
+
+    if (button) {
+        button.classList.add('active');
+    }
 }
+
+// İlk açılışda Azərbaycan dili aktivdir
+showLang('az', document.getElementById('btnAz'));
 </script>
+
 </body>
 </html>
