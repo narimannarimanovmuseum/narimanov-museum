@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="az">
 <head>
@@ -30,11 +31,20 @@ main {
     padding: 20px;
 }
 
+.intro {
+    margin-bottom: 25px;
+}
+
 article {
     background: white;
     padding: 25px;
     margin: 20px 0;
     border-left: 4px solid #aa8950;
+    text-align: center;
+}
+
+article h2 {
+    font-size: 21px;
 }
 
 button {
@@ -44,6 +54,11 @@ button {
     color: white;
     border: 0;
     cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+button.active {
+    background: #aa8950;
 }
 
 .letter-link {
@@ -55,10 +70,29 @@ button {
     text-decoration: none;
 }
 
+.letter-link:hover {
+    background: #aa8950;
+}
+
 footer {
     background: #263c35;
     color: white;
     padding: 20px;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 12px;
+    }
+
+    article {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
 }
 </style>
 </head>
@@ -72,59 +106,229 @@ footer {
 
 <main>
 
-<h2>Tarixi məktublarla tanış olun</h2>
+<div class="intro">
+<h2 id="mainTitle">Tarixi məktublarla tanış olun</h2>
+<p id="mainDesc">
+Nəriman Nərimanovun tarixi məktublarını oxuyun və irsimizi kəşf edin.
+</p>
+</div>
 
-<button onclick="az()">AZ</button>
-<button onclick="ru()">RU</button>
-<button onclick="en()">EN</button>
+<div class="languages">
+<button id="btnAz" class="active" onclick="changeLanguage('az')">AZ</button>
+<button id="btnRu" onclick="changeLanguage('ru')">RU</button>
+<button id="btnEn" onclick="changeLanguage('en')">EN</button>
+</div>
+
+<div id="letters">
 
 <article>
-<h2 id="title">N. Nərimanovun oğlu Nəcəfə bitməmiş məktubu</h2>
-
-<p id="date">Moskva, 28 yanvar 1925-ci il</p>
-
-<p id="desc">
-Muzeydə qorunan tarixi məktubların mətnləri ilə tanış olun.
-</p>
-
-<a class="letter-link"
-href="narimanov_letter_trilingual_qr_page.html"
-id="link">
-Məktubu oxuyun
-</a>
-
+<h2 data-title="najaf"></h2>
+<p data-date="najaf"></p>
+<p data-desc="najaf"></p>
+<a class="letter-link" href="narimanov_letter_trilingual_qr_page.html" data-link="najaf"></a>
 </article>
 
-<h3>Nərimanov Memorial Muzeyi</h3>
-<p>6000-dən çox eksponatın qorunduğu tarixi məkan.</p>
+<article>
+<h2 data-title="lenin"></h2>
+<p data-date="lenin"></p>
+<p data-desc="lenin"></p>
+<a class="letter-link" href="lenin_letter.html" data-link="lenin"></a>
+</article>
+
+<article>
+<h2 data-title="gulsum"></h2>
+<p data-date="gulsum"></p>
+<p data-desc="gulsum"></p>
+<a class="letter-link" href="gulsum_letter.html" data-link="gulsum"></a>
+</article>
+
+<article>
+<h2 data-title="ataturk"></h2>
+<p data-date="ataturk"></p>
+<p data-desc="ataturk"></p>
+<a class="letter-link" href="ataturk_letter.html" data-link="ataturk"></a>
+</article>
+
+<article>
+<h2 data-title="qasprali"></h2>
+<p data-date="qasprali"></p>
+<p data-desc="qasprali"></p>
+<a class="letter-link" href="qasprali_letter.html" data-link="qasprali"></a>
+</article>
+
+<article>
+<h2 data-title="taghiyev"></h2>
+<p data-date="taghiyev"></p>
+<p data-desc="taghiyev"></p>
+<a class="letter-link" href="taghiyev_letter.html" data-link="taghiyev"></a>
+</article>
+
+</div>
+
+<h3 id="museumTitle">Nərimanov Memorial Muzeyi</h3>
+<p id="museumDesc">6000-dən çox eksponatın qorunduğu tarixi məkan.</p>
 
 </main>
 
-<footer>
+<footer id="footer">
 Scan & Hear | 2026
 </footer>
 
 <script>
-function az() {
-title.innerText = "N. Nərimanovun oğlu Nəcəfə bitməmiş məktubu";
-date.innerText = "Moskva, 28 yanvar 1925-ci il";
-desc.innerText = "Muzeydə qorunan tarixi məktubların mətnləri ilə tanış olun.";
-link.innerText = "Məktubu oxuyun";
+const translations = {
+az: {
+pageTitle: "Nərimanov Memorial Muzeyi",
+mainTitle: "Tarixi məktublarla tanış olun",
+mainDesc: "Nəriman Nərimanovun tarixi məktublarını oxuyun və irsimizi kəşf edin.",
+museumTitle: "Nərimanov Memorial Muzeyi",
+museumDesc: "6000-dən çox eksponatın qorunduğu tarixi məkan.",
+footer: "Scan & Hear | 2026",
+read: "Məktubu oxuyun",
+description: "Muzeydə qorunan tarixi məktubla tanış olun.",
+letters: {
+najaf: {
+title: "N. Nərimanovun oğlu Nəcəfə bitməmiş məktubu",
+date: "Moskva, 28 yanvar 1925-ci il"
+},
+lenin: {
+title: "Nəriman Nərimanovun Leninə məktubu",
+date: "Tarixi məktub"
+},
+gulsum: {
+title: "Gülsüm məktubu",
+date: "Tarixi məktub"
+},
+ataturk: {
+title: "Nəriman Nərimanovun Mustafa Kamal Atatürkə məktubu",
+date: "Tarixi məktub"
+},
+qasprali: {
+title: "Nəriman Nərimanovun İsmayıl bəy Qaspıralıya məktubu",
+date: "Tarixi məktub"
+},
+taghiyev: {
+title: "Nəriman Nərimanovun Hacı Zeynalabdin Tağıyevə məktubu",
+date: "Tarixi məktub"
+}
+}
+},
+
+ru: {
+pageTitle: "Мемориальный музей Наримана Нариманова",
+mainTitle: "Познакомьтесь с историческими письмами",
+mainDesc: "Читайте исторические письма Наримана Нариманова и открывайте для себя наше наследие.",
+museumTitle: "Мемориальный музей Наримана Нариманова",
+museumDesc: "Историческое место, где хранится более 6000 экспонатов.",
+footer: "Scan & Hear | 2026",
+read: "Прочитать письмо",
+description: "Познакомьтесь с историческим письмом, хранящимся в музее.",
+letters: {
+najaf: {
+title: "Незаконченное письмо Н. Нариманова сыну Наджафу",
+date: "Москва, 28 января 1925 года"
+},
+lenin: {
+title: "Письмо Наримана Нариманова Ленину",
+date: "Историческое письмо"
+},
+gulsum: {
+title: "Письмо Гюльсум",
+date: "Историческое письмо"
+},
+ataturk: {
+title: "Письмо Наримана Нариманова Мустафе Кемалю Ататюрку",
+date: "Историческое письмо"
+},
+qasprali: {
+title: "Письмо Наримана Нариманова Исмаилу бею Гаспринскому",
+date: "Историческое письмо"
+},
+taghiyev: {
+title: "Письмо Наримана Нариманова Гаджи Зейналабдину Тагиеву",
+date: "Историческое письмо"
+}
+}
+},
+
+en: {
+pageTitle: "N. Narimanov Memorial Museum",
+mainTitle: "Explore the Historical Letters",
+mainDesc: "Read the historical letters of Nariman Narimanov and discover our heritage.",
+museumTitle: "N. Narimanov Memorial Museum",
+museumDesc: "A historic place preserving more than 6,000 exhibits.",
+footer: "Scan & Hear | 2026",
+read: "Read the Letter",
+description: "Explore the historical letter preserved in the museum.",
+letters: {
+najaf: {
+title: "N. Narimanov's Unfinished Letter to His Son Najaf",
+date: "Moscow, 28 January 1925"
+},
+lenin: {
+title: "Letter from Nariman Narimanov to Lenin",
+date: "Historical letter"
+},
+gulsum: {
+title: "Gulsum Letter",
+date: "Historical letter"
+},
+ataturk: {
+title: "Letter from Nariman Narimanov to Mustafa Kemal Atatürk",
+date: "Historical letter"
+},
+qasprali: {
+title: "Letter from Nariman Narimanov to Ismail Bey Gasprinski",
+date: "Historical letter"
+},
+taghiyev: {
+title: "Letter from Nariman Narimanov to Haji Zeynalabdin Taghiyev",
+date: "Historical letter"
+}
+}
+}
+};
+
+function changeLanguage(lang) {
+    const t = translations[lang];
+
+    document.documentElement.lang = lang;
+    document.title = t.pageTitle;
+
+    document.getElementById("mainTitle").textContent = t.mainTitle;
+    document.getElementById("mainDesc").textContent = t.mainDesc;
+    document.getElementById("museumTitle").textContent = t.museumTitle;
+    document.getElementById("museumDesc").textContent = t.museumDesc;
+    document.getElementById("footer").textContent = t.footer;
+
+    document.querySelectorAll("[data-title]").forEach(element => {
+        const key = element.dataset.title;
+        element.textContent = t.letters[key].title;
+    });
+
+    document.querySelectorAll("[data-date]").forEach(element => {
+        const key = element.dataset.date;
+        element.textContent = t.letters[key].date;
+    });
+
+    document.querySelectorAll("[data-desc]").forEach(element => {
+        element.textContent = t.description;
+    });
+
+    document.querySelectorAll("[data-link]").forEach(element => {
+        element.textContent = t.read;
+    });
+
+    document.querySelectorAll(".languages button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    document.getElementById(
+        lang === "az" ? "btnAz" :
+        lang === "ru" ? "btnRu" : "btnEn"
+    ).classList.add("active");
 }
 
-function ru() {
-title.innerText = "Незаконченное письмо Н. Нариманова сыну Наджафу";
-date.innerText = "Москва, 28 января 1925 года";
-desc.innerText = "Познакомьтесь с текстами исторических писем, хранящихся в музее.";
-link.innerText = "Прочитать письмо";
-}
-
-function en() {
-title.innerText = "N. Narimanov's unfinished letter to his son Najaf";
-date.innerText = "Moscow, 28 January 1925";
-desc.innerText = "Explore the texts of historical letters preserved in the museum.";
-link.innerText = "Read the letter";
-}
+changeLanguage("az");
 </script>
 
 </body>
