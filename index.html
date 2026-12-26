@@ -103,7 +103,91 @@ footer {
 <h1>N. NARIMANOV MEMORIAL MUSEUM</h1>
 <p>HISTORIC LETTERS</p>
 </header>
+<style>
+.museum-gallery {
+    max-width: 1050px;
+    margin: 35px auto 25px;
+    padding: 15px;
+}
 
+.museum-gallery h2 {
+    text-align: center;
+    color: #263c35;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.museum-gallery .gallery-subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    grid-template-rows: 190px 190px;
+    gap: 14px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.025);
+}
+
+.gallery-main {
+    grid-row: 1 / 3;
+}
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 135px;
+        gap: 9px;
+    }
+
+    .gallery-main {
+        grid-column: 1 / 3;
+        grid-row: auto;
+    }
+}
+</style>
+
+<section class="museum-gallery">
+
+    <h2>Muzeydən görüntülər</h2>
+
+    <p class="gallery-subtitle">
+        Nəriman Nərimanovun Xatirə Muzeyinin ekspozisiyası və tarixi interyeri
+    </p>
+
+    <div class="gallery-grid">
+
+        <img class="gallery-main"
+        src="WhatsApp%20Image%202026-02-12%20at%2003.32.52.jpeg"
+        alt="Nərimanov Memorial Muzeyi">
+
+        <img
+        src="WhatsApp%20Image%202026-02-12%20at%2003.32.50.jpeg"
+        alt="Muzey ekspozisiyası">
+
+        <img
+        src="WhatsApp%20Image%202026-02-12%20at%2003.32.50%20%283%29.jpeg"
+        alt="Muzeyin tarixi interyeri">
+
+    </div>
+
+</section>
 <main>
 
 <div class="intro">
