@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nəriman Nərimanovun H. Z. Tağıyevə ünvanladığı borc öhdəliyi və məktubu — Azərbaycan, rus və ingilis dillərində.">
 <title>N. Nərimanovun H. Z. Tağıyevə məktubları</title>
 
 <style>
@@ -106,16 +107,16 @@ footer {
 <body>
 
 <header>
-<h1>NƏRİMAN NƏRİMANOVUN XATİRƏ MUZEYİ</h1>
-<p>TARİXİ MƏKTUBLAR</p>
+<h1 id="museumTitle">NƏRİMAN NƏRİMANOVUN XATİRƏ MUZEYİ</h1>
+<p id="collectionTitle">TARİXİ MƏKTUBLAR</p>
 </header>
 
 <main>
 
 <div class="languages">
-<button id="azBtn" class="active" onclick="changeLanguage('az')">AZ</button>
-<button id="ruBtn" onclick="changeLanguage('ru')">RU</button>
-<button id="enBtn" onclick="changeLanguage('en')">EN</button>
+<button type="button" id="azBtn" class="active" onclick="changeLanguage('az')">AZ</button>
+<button type="button" id="ruBtn" onclick="changeLanguage('ru')">RU</button>
+<button type="button" id="enBtn" onclick="changeLanguage('en')">EN</button>
 </div>
 
 <section class="document">
@@ -133,7 +134,7 @@ footer {
 
 </main>
 
-<footer>
+<footer id="footerTitle">
 Nəriman Nərimanovun Xatirə Muzeyi
 </footer>
 
@@ -142,6 +143,9 @@ Nəriman Nərimanovun Xatirə Muzeyi
 const content = {
 
 az: {
+museum: "NƏRİMAN NƏRİMANOVUN XATİRƏ MUZEYİ",
+collection: "TARİXİ MƏKTUBLAR",
+buttons: ["AZ", "RU", "EN"],
 title1: "H. Z. Tağıyevə verilmiş borc öhdəliyi",
 subtitle1: "N. Nərimanovun borc öhdəliyi",
 date1: "27 iyun 1902-ci il",
@@ -184,6 +188,9 @@ Qulluğunuzda həmişə hazır.`,
 },
 
 ru: {
+museum: "МЕМОРИАЛЬНЫЙ МУЗЕЙ Н. НАРИМАНОВА",
+collection: "ИСТОРИЧЕСКИЕ ПИСЬМА",
+buttons: ["АЗ", "РУ", "АНГ"],
 title1: "Обязательство о возврате долга, выданное Г. З. Тагиеву",
 subtitle1: "Н. Нариманов",
 date1: "27 июня 1902 года",
@@ -226,6 +233,9 @@ text2: `Письмо, отправленное студентом медицин
 },
 
 en: {
+museum: "N. NARIMANOV MEMORIAL MUSEUM",
+collection: "HISTORICAL LETTERS",
+buttons: ["AZ", "RU", "EN"],
 title1: "Debt Repayment Undertaking to H. Z. Taghiyev",
 subtitle1: "N. Narimanov",
 date1: "27 June 1902",
@@ -268,23 +278,51 @@ Always at your service.`
 
 };
 
+const interfaceTexts = {
+  az: {
+    footer: "Nəriman Nərimanovun Xatirə Muzeyi",
+    pageTitle: "N. Nərimanovun H. Z. Tağıyevə məktubları"
+  },
+  ru: {
+    footer: "Мемориальный музей Н. Нариманова",
+    pageTitle: "Письма Н. Нариманова Г. З. Тагиеву"
+  },
+  en: {
+    footer: "N. Narimanov Memorial Museum",
+    pageTitle: "Letters from N. Narimanov to H. Z. Taghiyev"
+  }
+};
+
 function changeLanguage(lang) {
-    document.getElementById("title1").innerText = content[lang].title1;
-    document.getElementById("subtitle1").innerText = content[lang].subtitle1;
-    document.getElementById("date1").innerText = content[lang].date1;
-    document.getElementById("text1").innerText = content[lang].text1;
+    const selected = content[lang];
 
-    document.getElementById("title2").innerText = content[lang].title2;
-    document.getElementById("subtitle2").innerText = content[lang].subtitle2;
-    document.getElementById("text2").innerText = content[lang].text2;
+    document.getElementById("museumTitle").innerText = selected.museum;
+    document.getElementById("collectionTitle").innerText = selected.collection;
 
-    document.documentElement.lang = lang;
+    document.getElementById("title1").innerText = selected.title1;
+    document.getElementById("subtitle1").innerText = selected.subtitle1;
+    document.getElementById("date1").innerText = selected.date1;
+    document.getElementById("text1").innerText = selected.text1;
+
+    document.getElementById("title2").innerText = selected.title2;
+    document.getElementById("subtitle2").innerText = selected.subtitle2;
+    document.getElementById("text2").innerText = selected.text2;
+
+    document.getElementById("footerTitle").innerText = interfaceTexts[lang].footer;
 
     ["az", "ru", "en"].forEach(function(language) {
-        document.getElementById(language + "Btn").classList.remove("active");
+        const button = document.getElementById(language + "Btn");
+        button.classList.toggle("active", language === lang);
+        button.setAttribute("aria-pressed", String(language === lang));
+        button.innerText = selected.buttons[["az", "ru", "en"].indexOf(language)];
     });
 
-    document.getElementById(lang + "Btn").classList.add("active");
+    document.documentElement.lang = lang;
+    document.title = interfaceTexts[lang].pageTitle;
+    document.querySelector('meta[name="description"]').setAttribute(
+      "content",
+      interfaceTexts[lang].pageTitle
+    );
 }
 
 changeLanguage("az");
@@ -292,4 +330,4 @@ changeLanguage("az");
 </script>
 
 </body>
-</html><!-- Update for GitHub Pages --> 
+</html>
